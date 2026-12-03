@@ -470,8 +470,70 @@ const albums = {
             "Moonlight on the River",
             "Watching Him Fade Away"
         ]
+    },
+    "invitation-to-hers": {
+        title: "Invitation to Her's",
+        artist: "Her's",
+        price: "39.99",
+        coverImage: "/images/invitation.png",
+        description: "Invitation to Her's is the second and final studio album from British indie pop band Her's. It was released in 2018, and was the last album to be released before the death of both members in a tragic car accident.",
+        tracks: [
+            "Harvey",
+            "Mannies Smile",
+            "If You What's Right",
+            "Carry the Doubt",
+            "Low Beam",
+            "Breathing Easy",
+            "Blue Lips",
+            "She Needs Him",
+            "Love on the Line (Call Now)",
+            "Don't Think It Over",
+            "Under Wraps"
+        ]
+    },
+    "saturation2": {
+        title: "Saturation II",
+        artist: "Brockhampton",
+        price: "39.99",
+        coverImage: "/images/sat2.jpg",
+        description: "Saturation II, the second installment in American rap collective/boy band Brockhamptons Saturation trilogy. It was release mere months between the first and third installments",
+        tracks: [
+            "Gummy",
+            "Queer",
+            "Jello",
+            "Teeth",
+            "Swamp",
+            "Scene 1",
+            "Tokyo",
+            "Jesus",
+            "Chick",
+            "Junky",
+            "Scene 2",
+            "Fight",
+            "Sweet",
+            "Gamba",
+            "Sunny",
+            "Summer"
+        ]
+    },
+    "fancy-that": {
+        title: "Fancy That",
+        artist: "PinkPantheress",
+        price: "39.99",
+        coverImage: "/images/fancy.jpg",
+        description: "Fancy that is the second studio album by British singer, songwriter, and producer PinkPantheres, Fancy that contains several instant classics such as Illegal, Stateside, and Girl Like Me",
+        tracks: [
+            "Illegal",
+            "Girl Like Me",
+            "Tonight",
+            "Stars",
+            "Intermission",
+            "Noises",
+            "Nice to Know You",
+            "Stateside",
+            "Romeo"
+        ]
     }
-
 };
 
 // Dynamic album route using Nunjucks template views/album.html
