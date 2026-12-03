@@ -25,8 +25,8 @@ async function watchDB() {
 
 nunjucks.configure("views", {
     autoescape: true,
-    watch: true,
-    noCache: true,
+    watch: process.env.NODE_ENV !== "production",
+    noCache: process.env.NODE_ENV === "production" ? false : true,
     express: app
 });
 
