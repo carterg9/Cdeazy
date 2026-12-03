@@ -5,13 +5,28 @@
   <meta charset="utf-8">
   <link rel="stylesheet" href="/style.css">
   <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     #MainContent {
       background: #2b2727;
       min-height: 470px;
-      width: 1050px;
-      margin-left: auto;
-      margin-right: auto;
+      width: min(1050px, 94%);
+      margin: 0 auto;
+      padding: 15px;
+      box-sizing: border-box;
+    }
+    #SubContentLeft,
+    #SubContentRight {
+      flex: 1;
+    }
+    #SubContentLeft h2 img {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+    }
+    #comment {
+      width: 90%;
+      max-width: 350px;
     }
     h2, p {
       margin: 0;
@@ -24,6 +39,12 @@
     }
     body a {
       text-decoration: none;
+    }
+    @media (max-width: 599px) {
+      .rating-row img {
+        width: 35px !important;
+        height: 35px !important;
+      }
     }
   </style>
 </head>
@@ -38,26 +59,26 @@
     <div class="FlexContainer">
       <div id="SubContentLeft">
         <h2>
-          <img src="{{ album.coverImage }}" width="400" height="400" alt="{{ album.title }}: {{ album.artist }}">
+          <img src="{{ album.coverImage }}" alt="{{ album.title }}: {{ album.artist }}" class="album-cover-img">
         </h2>
         <br>
         <form action="/album/{{ slug }}/review" method="POST" style="text-align: center">
           <label>Rating (1-5):</label>
           <div class="rating-row">
             <input type="radio" id="star1" class="star" name="rating" value="1">
-            <label for="star1"><img src="/images/star.png" class="star-icon" alt="1" style="width: 50px; height: 50px;"></label>
+            <label for="star1"><img src="/images/star.png" class="star-icon" alt="1"></label>
 
             <input type="radio" id="star2" class="star" name="rating" value="2">
-            <label for="star2"><img src="/images/star.png" class="star-icon" alt="2" style="width: 50px; height: 50px;"></label>
+            <label for="star2"><img src="/images/star.png" class="star-icon" alt="2"></label>
 
             <input type="radio" id="star3" class="star" name="rating" value="3">
-            <label for="star3"><img src="/images/star.png" class="star-icon" alt="3" style="width: 50px; height: 50px;"></label>
+            <label for="star3"><img src="/images/star.png" class="star-icon" alt="3"></label>
 
             <input type="radio" id="star4" class="star" name="rating" value="4">
-            <label for="star4"><img src="/images/star.png" class="star-icon" alt="4" style="width: 50px; height: 50px;"></label>
+            <label for="star4"><img src="/images/star.png" class="star-icon" alt="4"></label>
 
             <input type="radio" id="star5" class="star" name="rating" value="5">
-            <label for="star5"><img src="/images/star.png" class="star-icon" alt="5" style="width: 50px; height: 50px;"></label>
+            <label for="star5"><img src="/images/star.png" class="star-icon" alt="5"></label>
           </div>
 
           <label for="comment">Comment:</label>
@@ -67,15 +88,15 @@
       </div>
 
       <div id="SubContentRight">
-        <h2 style="padding-left: 135px; padding-right: 135px">
+        <h2 class="album-header-box">
           <div class="albumTitle">{{ album.title }}</div>
           {{ album.artist }}
         </h2>
         <br>
 
-        <p style="padding-left: 135px; padding-right: 135px; background-color: #2e6f009d;">
+        <p class="album-rating-box">
           {% if averageRating %}
-           Cdeazy Rating Score: {{ averageRating }} / 5 ({{ reviewCount }} {% if reviewCount == 1 %}rating{% else %}ratings{% endif %})
+           Cdeazy Rating Score: <br>{{ averageRating }} / 5 ({{ reviewCount }} {% if reviewCount == 1 %}rating{% else %}ratings{% endif %})
          {% else %}
            Cdeazy Rating Score: No ratings yet
          {% endif %}
@@ -110,8 +131,6 @@
     radios.forEach((radio) => {
       radio.addEventListener('change', updateStars);
     });
-    
-
   </script>
 </body>
 </html>
