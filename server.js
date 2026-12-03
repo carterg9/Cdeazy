@@ -134,7 +134,7 @@ app.get("/", (req, res) => {
             </script>	
     </div>
 </body>
-    `); // close html
+    `); // close htmll
 });
 
 // getName, and getImage for course hub server
