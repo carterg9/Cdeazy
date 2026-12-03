@@ -162,7 +162,7 @@ app.post('/album', (req, res) => {
 
 
 //show when rating is sent
-app.post('/review', async (req, res, next) => {
+app.post('/review', async (req, res, next) => { //scrap this
     try {
         const ratingValue = Number(req.body.rating);
         await Rating.create({
@@ -435,6 +435,10 @@ app.post("/album/:slug/review", async (req, res, next) => {
         const ratingValue = Number(req.body.rating);
         const commentText = req.body.comment || ""; // Default comment if none is provided
 
+        if(isNaN(ratingValue) || ratingValue < 1 || ratingValue > 5) {
+            return res.status(400).sendFile(path.join(__dirname, "noNumber.html"));
+        }
+
         await Rating.create({
             albumName: album.title,
             rating: ratingValue,
@@ -477,6 +481,10 @@ app.use((err, req, res, next) => {
 
 app.use((req, res, next) => {
     res.status(404).sendFile(path.join(__dirname, '404.html'));
+});
+
+app.use((err, req, res, next) => {
+    res.status(400).sendFile(path.join(__dirname, 'noNumber.html'));
 });
 
 mongoose
