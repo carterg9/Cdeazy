@@ -402,7 +402,76 @@ const albums = {
             "Twenty Zero One",
             "Picture of My Life"
         ]
+    },
+    "patience": {
+        title: "Patience",
+        artist: "George Michael",
+        price: "39.99",
+        coverImage: "/images/patience.jpg",
+        description: "Patience is the fifth and final studio album by English pop star George Michael. It was released in 2004 and contains such hits as Amazing and Flawless (Go to the City).",
+        tracks: [
+            "Patience",
+            "Amazing",
+            "John and Elvis Are Dead",
+            "Cars and Trains",
+            "Round Here",
+            "Shoot the Dog",
+            "My Mother Had a Brother",
+            "Flawless (Go to the City)",
+            "American Angel",
+            "Precious Box",
+            "Please Send Me Someone (Anselmo's Song)",
+            "Freeek!",
+            "Patience (Reprise)"
+        ]
+    }, 
+    "songs-for-the-deaf": {
+        title: "Songs for the Deaf",
+        artist: "Queens of the Stone Age",
+        price: "39.99",
+        coverImage: "/images/deaf.png",
+        description: "Songs for the Deaf is the third studio album by American rock band Queens of the Stone Age. It was the last album to feature bass player and vocalist Nick Oliveri, and the first to feature Nirvana and Foo Fighters drummer Dave Grohl.",
+        tracks: [
+            "The Real Song for the Deaf",
+            "You Think I Ain't Worth a Dollar, But I Feel Like a Millionaire",
+            "No One Knows",
+            "First It Giveth",
+            "A Song for the Dead",
+            "The Sky Is Fallin'",
+            "Six Shooter",
+            "Hangin' Tree",
+            "Go with the Flow",
+            "Gonna Leave You",
+            "Do It Again",
+            "God Is in the Radio",
+            "Another Love Song",
+            "Song for the Deaf",
+            "Mosquito Song (Hidden Track)"
+        ]
+    }, 
+    "this-old-dog": {
+        title: "This Old Dog",
+        artist: "Mac Demarco",
+        price: "39.99",
+        coverImage: "/images/dog.jpg",
+        description: "This Old Dog is the Third studio album by Canadian singer-songwriter Mac Demarco. It was a huge departure from his previous albums, and was more mellow and introspective than his previous work.",
+        tracks: [
+            "My Old Man",
+            "This Old Dog",
+            "Baby You're Out",
+            "For the First Time",
+            "One Another",
+            "Still Beating",
+            "Sister",
+            "Dreams from Yesterday",
+            "A Wolf Who Wears Sheeps Clothes",
+            "One More Love Song",
+            "On the Level",
+            "Moonlight on the River",
+            "Watching Him Fade Away"
+        ]
     }
+
 };
 
 // Dynamic album route using Nunjucks template views/album.html
