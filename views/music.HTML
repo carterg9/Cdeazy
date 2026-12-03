@@ -1,44 +1,55 @@
 <!DOCTYPE html>
-<html lang=�en�>
+<html lang="en">
 <head>
-
-<title>Store </title>
-<meta charset=utf-8>
+<title>Store</title>
+<meta charset="utf-8">
 <link rel="stylesheet" href="../style.css">
 <script src="../record/script.js"></script>
-<link rel="icon" href = "../images/favicon.ico" type = "image/x-icon">
+<link rel="icon" href="../images/favicon.ico" type="image/x-icon">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-
 <style>
-
-    #MainContent {
-		h2
-		{
-			margin: 0; padding: 10px;
-		}
+	#MainContent h2 {
+		margin: 0;
+		padding: 10px;
 	}
-	#SubContent
-	{
+
+	#SubContent {
 		background-color: #161515;
 		padding: 5px;
-		margin-left: 30px;
-		margin-right: 30px;
-		margin-top: 20px;
-		border-radius:20px;
+		margin: 20px clamp(10px, 3vw, 30px);
+		border-radius: 20px;
 	}
+
 	.grid-item {
 		padding: 10px;
 		font-size: 20px;
 		text-align: center;
-	}
-	.grid-container {
-    display: grid;
-    gap: 20px;
-    padding: 10px;
+		min-width: 0;
+		overflow-wrap: break-word;
 	}
 
-	a{
+	.grid-container {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+		gap: 20px;
+		padding: 10px;
+	}
+
+	@media (max-width: 600px) {
+		.grid-container {
+			grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+			gap: 14px;
+			padding: 6px;
+		}
+
+		.grid-item {
+			font-size: 16px;
+			padding: 6px;
+		}
+	}
+
+	a {
 		text-decoration: none;
 		color: white;
 	}
@@ -46,154 +57,207 @@
 	a:hover {
 		color: #bce0a8;
 	}
-
-
 </style>
-
-{% include "partials/nav.html" %}
+</head>
 
 <body>
+{% include "partials/nav.html" %}
 
 {% if submittedReview %}
 	<div class="modal-container" id="modal-container">
-	  <div class="modal">
- 	      <h1>Review Submitted!</h1>
-  		  <p>Album:</strong> {{ submittedReview.album }}</p>
-  		  <p>Rating:</strong> {{ submittedReview.rating }} / 5</p>
-    	{% if submittedReview.comment %}
-    	  <p>Comment:</strong> "{{ submittedReview.comment }}"</p>
-  	  {% endif %}
-    <button type="button" id="close">Close</button>
-  </div>
-</div>
+		<div class="modal">
+			<h1>Review Submitted!</h1>
+			<p>Album: {{ submittedReview.album }}</p>
+			<p>Rating: {{ submittedReview.rating }} / 5</p>
+			{% if submittedReview.comment %}
+				<p>Comment: "{{ submittedReview.comment }}"</p>
+			{% endif %}
+			<button type="button" id="close">Close</button>
+		</div>
+	</div>
 {% endif %}
 
-    <div id="MainContent">
-	<div class = "titleBox">
-	<h1> Albums </h1>
-	</div>
-		<div id ="SubContent">
-		<h2> Popular Items </h2>
-		<div class = "grid-container"> <!--Display in a 3x3 format -->
-		<div class="grid-item">
-			<a href="/album/flower-boy">
-				<div class="album">
-  		 		 <img class="vinyl" src="../images/record.png" alt="Vinyl">
-  		 		 <img class="cover" src="../images/flower.png" width="200" height="200" alt="Flower Boy">
-			</div>
-		<div class = "albumTitle">Flower Boy </div> Tyler, The Creator
-		</a>
-	</div>
-	
-		<div class="grid-item"><a href = "/album/the-new-abnormal">
-			 <div class="album">
-  		 		 <img class="vinyl" src="../images/record.png" alt="Vinyl">
-				 <img class = "cover" src= "../images/strokes.png" width= "200" height= "200" alt="The New Abnormal"> <br>
-			 </div>
-			 <div class = "albumTitle">The New Abnormal </div> The Strokes </a></div>
-		<div class="grid-item"><a href = "/album/live-at-sofi-stadium" >
-			<div class="album">
-				<img class="vinyl" src="../images/record.png" alt="Vinyl">
-				<img class = "cover" src= "../images/weeknd.jpg" width= "200" height= "200" alt="Live at Sofi"> <br>
-			</div>
-			 <div class = "albumTitle">Live at SoFi Stadium </div>  The Weeknd  </a> </div>
-		<div class="grid-item"><a href = "/album/because-the-internet" >
-			<div class="album">
-  		 		 <img class="vinyl" src="../images/record.png" alt="Vinyl">
-				 <img class = "cover" src= "../images/internet.gif" width= "200" height= "200" alt="Because the Internet">  <br>
-			</div>
-			 <div class = "albumTitle">Because the Internet </div>  Childish Gambino   </a> </div>
-		<div class="grid-item"><a href = "/album/demon-days" >
-			<div class="album">
-  		 		 <img class="vinyl" src="../images/record.png" alt="Vinyl">
-				<img class = "cover" src= "../images/demon.jpg" width= "200" height= "200" alt="Demon Days"> <br>
-			</div>
-			 <div class = "albumTitle">Demon Days </div>  Gorillaz  </a></div>
-		<div class="grid-item"><a href = "/album/funk-odyssey" >
-			<div class="album">
-  		 		 <img class="vinyl" src="../images/record.png" alt="Vinyl">
-				 <img class = "cover" src= "../images/jam.png" width= "200" height= "200" alt="A Funk Odyssy"> <br>
-			</div>
-			 <div class = "albumTitle">A Funk Odyssy </div>  Jamiroquai </a> </div>
-		<div class="grid-item"><a href = "/album/late-registration" >
-			<div class="album">
-  		 		 <img class="vinyl" src="../images/record.png" alt="Vinyl">
-				 <img class = "cover" src= "../images/late.png" width= "200" height= "200" alt="Late Registration"> <br>
-			</div>
-			 <div class = "albumTitle">Late Registration </div>  Kanye West  </a></div>
-		<div class="grid-item"><a href = "/album/blond" >
-			<div class="album">
-  		 		 <img class="vinyl" src="../images/record.png" alt="Vinyl">
-				 <img class = "cover"  src= "../images/blond.png" width= "200" height= "200" alt="Blond"> <br>
-			 </div>
-			  <div class = "albumTitle">Blond </div> Frank Ocean  </a> </div>
-		<div class="grid-item"><a href = "/album/changes" >
-			<div class="album">
-  		 		 <img class="vinyl" src="../images/record.png" alt="Vinyl">
-				<img  class = "cover"src= "../images/changes.png" width= "200" height= "200" alt="Cha"> <br>
-			</div>
-			 <div class = "albumTitle">Changes </div>   Vacations</a> </div>
-		<div class="grid-item"><a href = "/album/patience" >
-			<div class="album">
-  		 		 <img class="vinyl" src="../images/record.png" alt="Vinyl">
-				<img  class = "cover"src= "../images/patience.jpg" width= "200" height= "200" alt="Patience"> <br>
-			</div>
-			 <div class = "albumTitle">Patience </div>   George Michael</a> </div>
-		<div class="grid-item"><a href = "/album/songs-for-the-deaf" >
-			<div class="album">
-  		 		 <img class="vinyl" src="../images/record.png" alt="Vinyl">
-				<img  class = "cover"src= "../images/deaf.png" width= "200" height= "200" alt="Songs for the Deaf"> <br>
-			</div>
-			 <div class = "albumTitle">Songs for the Deaf </div>   Queens of the Stone Age</a> </div>
-		<div class="grid-item"><a href = "/album/this-old-dog" >
-			<div class="album">
-  		 		 <img class="vinyl" src="../images/record.png" alt="Vinyl">
-				<img  class = "cover"src= "../images/dog.jpg" width= "200" height= "200" alt="This Old Dog"> <br>
-			</div>
-			 <div class = "albumTitle">This Old Dog </div>   Mac Demarco</a> </div>
-		<div class="grid-item"><a href = "/album/invitation-to-hers" >
-			<div class="album">
-  		 		 <img class="vinyl" src="../images/record.png" alt="Vinyl">
-				<img  class = "cover"src= "../images/invitation.png" width= "200" height= "200" alt="Hers"> <br>
-			</div>
-			 <div class = "albumTitle"> Invitation To Her's</div>	Her's</a> </div>
-		<div class="grid-item"><a href = "/album/saturation2" >
-			<div class="album">
-  		 		 <img class="vinyl" src="../images/record.png" alt="Vinyl">
-				<img  class = "cover"src= "../images/sat2.jpg" width= "200" height= "200" alt="Saturation 2"> <br>
-			</div>
-			 <div class = "albumTitle"> Saturation II</div>	BrockHampton</a> </div>
-		<div class="grid-item"><a href = "/album/fancy-that" >
-			<div class="album">
-  		 		 <img class="vinyl" src="../images/record.png" alt="Vinyl">
-				<img  class = "cover"src= "../images/fancy.jpg" width= "200" height= "200" alt="Saturation 2"> <br>
-			</div>
-			 <div class = "albumTitle"> Fancy That</div>PinkPantheress</a> </div>
+	<div id="MainContent">
+		<div class="titleBox">
+			<h1>Albums</h1>
 		</div>
-    </div>
+		<div id="SubContent">
+			<h2>Popular Items</h2>
+			<div class="grid-container">
+				<div class="grid-item">
+					<a href="/album/flower-boy">
+						<div class="album">
+							<img class="vinyl" src="../images/record.png" alt="Vinyl">
+							<img class="cover" src="../images/flower.png" width="200" height="200" alt="Flower Boy">
+						</div>
+						<div class="albumTitle">Flower Boy</div> Tyler, The Creator
+					</a>
+				</div>
+
+				<div class="grid-item">
+					<a href="/album/the-new-abnormal">
+						<div class="album">
+							<img class="vinyl" src="../images/record.png" alt="Vinyl">
+							<img class="cover" src="../images/strokes.png" width="200" height="200" alt="The New Abnormal">
+						</div>
+						<div class="albumTitle">The New Abnormal</div> The Strokes
+					</a>
+				</div>
+
+				<div class="grid-item">
+					<a href="/album/live-at-sofi-stadium">
+						<div class="album">
+							<img class="vinyl" src="../images/record.png" alt="Vinyl">
+							<img class="cover" src="../images/weeknd.jpg" width="200" height="200" alt="Live at SoFi Stadium">
+						</div>
+						<div class="albumTitle">Live at SoFi Stadium</div> The Weeknd
+					</a>
+				</div>
+
+				<div class="grid-item">
+					<a href="/album/because-the-internet">
+						<div class="album">
+							<img class="vinyl" src="../images/record.png" alt="Vinyl">
+							<img class="cover" src="../images/internet.gif" width="200" height="200" alt="Because the Internet">
+						</div>
+						<div class="albumTitle">Because the Internet</div> Childish Gambino
+					</a>
+				</div>
+
+				<div class="grid-item">
+					<a href="/album/demon-days">
+						<div class="album">
+							<img class="vinyl" src="../images/record.png" alt="Vinyl">
+							<img class="cover" src="../images/demon.jpg" width="200" height="200" alt="Demon Days">
+						</div>
+						<div class="albumTitle">Demon Days</div> Gorillaz
+					</a>
+				</div>
+
+				<div class="grid-item">
+					<a href="/album/funk-odyssey">
+						<div class="album">
+							<img class="vinyl" src="../images/record.png" alt="Vinyl">
+							<img class="cover" src="../images/jam.png" width="200" height="200" alt="A Funk Odyssey">
+						</div>
+						<div class="albumTitle">A Funk Odyssey</div> Jamiroquai
+					</a>
+				</div>
+
+				<div class="grid-item">
+					<a href="/album/late-registration">
+						<div class="album">
+							<img class="vinyl" src="../images/record.png" alt="Vinyl">
+							<img class="cover" src="../images/late.png" width="200" height="200" alt="Late Registration">
+						</div>
+						<div class="albumTitle">Late Registration</div> Kanye West
+					</a>
+				</div>
+
+				<div class="grid-item">
+					<a href="/album/blond">
+						<div class="album">
+							<img class="vinyl" src="../images/record.png" alt="Vinyl">
+							<img class="cover" src="../images/blond.png" width="200" height="200" alt="Blond">
+						</div>
+						<div class="albumTitle">Blond</div> Frank Ocean
+					</a>
+				</div>
+
+				<div class="grid-item">
+					<a href="/album/changes">
+						<div class="album">
+							<img class="vinyl" src="../images/record.png" alt="Vinyl">
+							<img class="cover" src="../images/changes.png" width="200" height="200" alt="Changes">
+						</div>
+						<div class="albumTitle">Changes</div> Vacations
+					</a>
+				</div>
+
+				<div class="grid-item">
+					<a href="/album/patience">
+						<div class="album">
+							<img class="vinyl" src="../images/record.png" alt="Vinyl">
+							<img class="cover" src="../images/patience.jpg" width="200" height="200" alt="Patience">
+						</div>
+						<div class="albumTitle">Patience</div> George Michael
+					</a>
+				</div>
+
+				<div class="grid-item">
+					<a href="/album/songs-for-the-deaf">
+						<div class="album">
+							<img class="vinyl" src="../images/record.png" alt="Vinyl">
+							<img class="cover" src="../images/deaf.png" width="200" height="200" alt="Songs for the Deaf">
+						</div>
+						<div class="albumTitle">Songs for the Deaf</div> Queens of the Stone Age
+					</a>
+				</div>
+
+				<div class="grid-item">
+					<a href="/album/this-old-dog">
+						<div class="album">
+							<img class="vinyl" src="../images/record.png" alt="Vinyl">
+							<img class="cover" src="../images/dog.jpg" width="200" height="200" alt="This Old Dog">
+						</div>
+						<div class="albumTitle">This Old Dog</div> Mac Demarco
+					</a>
+				</div>
+
+				<div class="grid-item">
+					<a href="/album/invitation-to-hers">
+						<div class="album">
+							<img class="vinyl" src="../images/record.png" alt="Vinyl">
+							<img class="cover" src="../images/invitation.png" width="200" height="200" alt="Invitation to Her's">
+						</div>
+						<div class="albumTitle">Invitation To Her's</div> Her's
+					</a>
+				</div>
+
+				<div class="grid-item">
+					<a href="/album/saturation2">
+						<div class="album">
+							<img class="vinyl" src="../images/record.png" alt="Vinyl">
+							<img class="cover" src="../images/sat2.jpg" width="200" height="200" alt="Saturation II">
+						</div>
+						<div class="albumTitle">Saturation II</div> Brockhampton
+					</a>
+				</div>
+
+				<div class="grid-item">
+					<a href="/album/fancy-that">
+						<div class="album">
+							<img class="vinyl" src="../images/record.png" alt="Vinyl">
+							<img class="cover" src="../images/fancy.jpg" width="200" height="200" alt="Fancy That">
+						</div>
+						<div class="albumTitle">Fancy That</div> PinkPantheress
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
 	<script>
-  const modalContainer = document.getElementById("modal-container");
-  const closeButton = document.getElementById("close");
+		const modalContainer = document.getElementById("modal-container");
+		const closeButton = document.getElementById("close");
 
- 	 if (modalContainer) {
-   	 	if (window.location.search.includes("reviewed=1")) {
-   		   window.history.replaceState({}, "", "/music");
-   		 }
+		if (modalContainer) {
+			if (window.location.search.includes("reviewed=1")) {
+				window.history.replaceState({}, "", "/music");
+			}
 
-	requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        modalContainer.classList.add("show");
-      });
-    });
+			requestAnimationFrame(() => {
+				requestAnimationFrame(() => {
+					modalContainer.classList.add("show");
+				});
+			});
 
-    if (closeButton) {
-      closeButton.addEventListener("click", () => {
-        modalContainer.classList.remove("show");
-      });
-    }
-  }
-</script>
+			if (closeButton) {
+				closeButton.addEventListener("click", () => {
+					modalContainer.classList.remove("show");
+				});
+			}
+		}
+	</script>
 </body>
 </html>
-
-

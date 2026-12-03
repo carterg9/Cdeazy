@@ -33,17 +33,30 @@
       padding: 10px;
     }
     button {
-      font-size: 22px;
+      font-size: 15px;
       font-family: Times, Times New Roman, serif;
       border-radius: 30px;
     }
     body a {
       text-decoration: none;
     }
+    .rating-row {
+      flex-wrap: nowrap !important;
+      max-width: 100%;
+      min-width: 0;
+    }
+    .rating-row label {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
     @media (max-width: 599px) {
-      .rating-row img {
-        width: 35px !important;
-        height: 35px !important;
+      .rating-row {
+        gap: 5px;
+      }
+      .rating-row img,
+      .rating-row .star-icon {
+        width: clamp(26px, 8vw, 35px) !important;
+        height: clamp(26px, 8vw, 35px) !important;
       }
     }
   </style>
@@ -53,14 +66,17 @@
   {% include "partials/nav.html" %}
 
   <div id="MainContent">
-    <br>
     <a href="/music"><button type="button">Back to Store</button></a>
 
     <div class="FlexContainer">
       <div id="SubContentLeft">
-        <h2>
+        <h2 class="album-header-box">
+          <div class="albumTitle">{{ album.title }}</div>
+          {{ album.artist }} 
+        <br>
           <img src="{{ album.coverImage }}" alt="{{ album.title }}: {{ album.artist }}" class="album-cover-img">
         </h2>
+        
         <br>
         <form action="/album/{{ slug }}/review" method="POST" style="text-align: center">
           <label>Rating (1-5):</label>
@@ -88,12 +104,6 @@
       </div>
 
       <div id="SubContentRight">
-        <h2 class="album-header-box">
-          <div class="albumTitle">{{ album.title }}</div>
-          {{ album.artist }}
-        </h2>
-        <br>
-
         <p class="album-rating-box">
           {% if averageRating %}
            Cdeazy Rating Score: <br>{{ averageRating }} / 5 ({{ reviewCount }} {% if reviewCount == 1 %}rating{% else %}ratings{% endif %})
