@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>{{ album.title }} - {{ album.artist }}</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+  <style>
+    #MainContent {
+      background: #2b2727;
+      min-height: 470px;
+      width: 1050px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    h2, p {
+      margin: 0;
+      padding: 10px;
+    }
+    button {
+      font-size: 22px;
+      font-family: Times, Times New Roman, serif;
+      border-radius: 30px;
+    }
+    body a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  {% include "partials/nav.html" %}
+
+  <div id="MainContent">
+    <br>
+    <a href="/music"><button type="button">Back to Store</button></a>
+
+    <div class="FlexContainer">
+      <div id="SubContentLeft">
+        <h2>
+          <img src="{{ album.coverImage }}" width="400" height="400" alt="{{ album.title }}: {{ album.artist }}">
+        </h2>
+        <br>
+        <form action="/album/{{ slug }}/review" method="POST" style="text-align: center">
+          <label>Rating (1-5):</label>
+          <div class="rating-row">
+            <input type="radio" id="star1" class="star" name="rating" value="1">
+            <label for="star1"><img src="/images/star.png" class="star-icon" alt="1" style="width: 50px; height: 50px;"></label>
+
+            <input type="radio" id="star2" class="star" name="rating" value="2">
+            <label for="star2"><img src="/images/star.png" class="star-icon" alt="2" style="width: 50px; height: 50px;"></label>
+
+            <input type="radio" id="star3" class="star" name="rating" value="3">
+            <label for="star3"><img src="/images/star.png" class="star-icon" alt="3" style="width: 50px; height: 50px;"></label>
+
+            <input type="radio" id="star4" class="star" name="rating" value="4">
+            <label for="star4"><img src="/images/star.png" class="star-icon" alt="4" style="width: 50px; height: 50px;"></label>
+
+            <input type="radio" id="star5" class="star" name="rating" value="5">
+            <label for="star5"><img src="/images/star.png" class="star-icon" alt="5" style="width: 50px; height: 50px;"></label>
+          </div>
+
+          <label for="comment">Comment:</label>
+          <textarea id="comment" name="comment" rows="4" cols="50"></textarea>
+          <input type="submit" value="Submit Review" id="submit">
+        </form>
+      </div>
+
+      <div id="SubContentRight">
+        <h2 style="padding-left: 135px; padding-right: 135px">
+          <div class="albumTitle">{{ album.title }}</div>
+          {{ album.artist }}
+        </h2>
+        <br>
+
+        <p style="padding-left: 135px; padding-right: 135px; background-color: #2e6f009d;">
+          {% if averageRating %}
+           Cdeazy Rating Score: {{ averageRating }} / 5 ({{ reviewCount }} {% if reviewCount == 1 %}rating{% else %}ratings{% endif %})
+         {% else %}
+           Cdeazy Rating Score: No ratings yet
+         {% endif %}
+        </p>
+        <br>
+        <p style="text-align: left">
+          Description:<br><br>{{ album.description }}<br><br>
+          Track List<br><br>
+          {% for track in album.tracks %}
+            {{ loop.index }}: {{ track }}<br>
+          {% endfor %}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ratingRow = document.querySelector('.rating-row');
+    const radios = Array.from(ratingRow.querySelectorAll('input[type="radio"]'));
+    const icons = Array.from(ratingRow.querySelectorAll('.star-icon'));
+
+    const purple = '/images/star.png';
+    const green = '/images/star2.png';
+
+    function updateStars() {
+      const checkedIndex = radios.findIndex((radio) => radio.checked);
+      icons.forEach((img, index) => {
+        img.src = checkedIndex !== -1 && index <= checkedIndex ? green : purple ;
+      });
+    }
+
+    radios.forEach((radio) => {
+      radio.addEventListener('change', updateStars);
+    });
+    
+
+  </script>
+</body>
+</html>
